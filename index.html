@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>किराणा घरपोच</title>
+<meta name="claude:search" content="किराणा दुकान आणि घरपोच delivery चा मराठी नमुना app. वस्तू निवडा, टोपली तपासा, नाव आणि पत्ता भरा आणि ऑर्डर WhatsApp वर पाठवा. Grocery ordering demo.">
+<style>
+:root{--bg:#fbf7ee;--card:#fff;--ink:#1f2a1f;--mut:#667066;--g:#1d6b3a;--y:#f2b705;--line:#e6dfcf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:12px 12px 100px}
+button,input,textarea,a.btn{font:inherit}
+button,a.btn{min-height:44px;border:0;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--g);color:#fff;padding:16px;border-radius:16px}
+h1{margin:0;font-size:1.5rem}header p{margin:2px 0 0}
+.tag{display:inline-block;background:var(--y);color:#222;border-radius:6px;padding:0 8px;font-size:.8rem;margin-top:8px}
+#q{width:100%;margin:12px 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+#cats button{background:#fff;border:1px solid var(--line);padding:0 14px;white-space:nowrap;color:var(--ink)}
+#cats button[aria-pressed=true]{background:var(--g);color:#fff}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.it div:first-child{flex:1}.it small{color:var(--mut);display:block}
+.add{background:var(--g);color:#fff;padding:0 16px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:44px;background:#eaf3ec;color:var(--g);font-size:1.3rem}
+</style>
+<main>
+<header><h1>[तुमच्या दुकानाचं नाव]</h1><p>ताजा किराणा, घरपोच</p><span class="tag">नमुना: भाव उदाहरणासाठी आहेत</span></header>
+<input id="q" type="search" placeholder="वस्तू शोधा..." aria-label="वस्तू शोधा">
+<div id="cats"></div>
+<div id="list"></div>
+<style>
+#order{margin-top:24px;background:#fff;border:2px solid var(--g);border-radius:14px;padding:14px}
+h2{margin:0 0 8px;font-size:1.2rem}
+#order input,#order textarea{width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.row{display:flex;justify-content:space-between;gap:8px}
+#send{display:block;text-align:center;line-height:44px;background:#1f8f4a;color:#fff;text-decoration:none;margin-top:12px;font-weight:700}
+#copy{width:100%;margin-top:8px;background:#eee;color:var(--ink)}
+#msg{color:#a33;margin:8px 0 0}
+#bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:496px;margin:auto;background:var(--y);color:#222;font-weight:700;padding:0 16px;box-shadow:0 4px 14px #0003}
+</style>
+<section id="order">
+<h2>तुमची टोपली</h2>
+<div id="cart"></div>
+<input id="name" placeholder="तुमचं नाव" aria-label="तुमचं नाव">
+<input id="phone" type="tel" placeholder="मोबाईल नंबर" aria-label="मोबाईल नंबर">
+<textarea id="addr" rows="3" placeholder="घराचा पूर्ण पत्ता" aria-label="घराचा पूर्ण पत्ता"></textarea>
+<a id="send" class="btn" href="#order" target="_blank" rel="noopener">WhatsApp वर ऑर्डर पाठवा</a>
+<button id="copy">ऑर्डर copy करा</button>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<button id="bar" hidden></button>
+<script>
+const P=[["तांदूळ","१ किलो",60,"धान्य"],["गहू आटा","५ किलो",230,"धान्य"],["तूर डाळ","१ किलो",140,"डाळी"],["चणा डाळ","१ किलो",95,"डाळी"],["शेंगदाणा तेल","१ लिटर",190,"तेल-मसाले"],["लाल तिखट","२५० ग्रॅम",90,"तेल-मसाले"],["हळद","२०० ग्रॅम",60,"तेल-मसाले"],["साखर","१ किलो",45,"इतर"],["चहा पावडर","२५० ग्रॅम",130,"इतर"],["मीठ","१ किलो",25,"इतर"],["दूध","५०० मिली",30,"दुग्ध"],["कांदे","१ किलो",35,"भाजी"],["बटाटे","१ किलो",30,"भाजी"]];
+const $=i=>document.getElementById(i),F=["name","phone","addr"];
+let cart={},cat="सर्व";
+const mr=n=>n.toLocaleString("mr-IN");
+function total(){return Object.entries(cart).reduce((s,[i,q])=>s+P[i][2]*q,0)}
+function ctl(i){return cart[i]?`<div class="qty"><button data-d="-1" data-i="${i}" aria-label="कमी करा">−</button><b>${mr(cart[i])}</b><button data-d="1" data-i="${i}" aria-label="वाढवा">+</button></div>`:`<button class="add" data-d="1" data-i="${i}">जोडा</button>`}
+function text(){return "नवीन ऑर्डर\n"+Object.entries(cart).map(([i,q])=>`• ${P[i][0]} (${P[i][1]}) × ${mr(q)} = ₹${mr(P[i][2]*q)}`).join("\n")+`\nएकूण: ₹${mr(total())}\n\nनाव: ${$("name").value}\nमोबाईल: ${$("phone").value}\nपत्ता: ${$("addr").value}`}
+function draw(){
+$("cats").innerHTML=["सर्व",...new Set(P.map(p=>p[3]))].map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+const q=$("q").value.trim();
+$("list").innerHTML=P.map((p,i)=>(cat==="सर्व"||p[3]===cat)&&p[0].includes(q)?`<div class="it"><div><b>${p[0]}</b><small>${p[1]} · ₹${mr(p[2])}</small></div>${ctl(i)}</div>`:"").join("")||"<p>वस्तू सापडली नाही.</p>";
+const ids=Object.keys(cart);
+$("cart").innerHTML=ids.length?ids.map(i=>`<div class="row"><span>${P[i][0]} × ${mr(cart[i])}</span><span>₹${mr(P[i][2]*cart[i])}</span></div>`).join("")+`<div class="row"><b>एकूण</b><b>₹${mr(total())}</b></div>`:"<p>अजून काही निवडलेलं नाही.</p>";
+$("bar").hidden=!ids.length;$("bar").textContent=`टोपली पहा · ₹${mr(total())}`}
+function ready(){if(!Object.keys(cart).length)return "आधी वस्तू निवडा.";if(F.some(f=>!$(f).value.trim()))return "नाव, मोबाईल आणि पत्ता भरा.";return ""}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.c){cat=b.dataset.c;draw()}
+else if(b.dataset.d){const i=b.dataset.i;cart[i]=(cart[i]||0)+ +b.dataset.d;if(cart[i]<1)delete cart[i];draw()}
+else if(b.id==="bar")$("order").scrollIntoView({behavior:"smooth"})
+else if(b.id==="copy"){const m=ready();if(m){$("msg").textContent=m;return}navigator.clipboard.writeText(text()).then(()=>$("msg").textContent="Copy झालं. WhatsApp मध्ये paste करा.").catch(()=>$("msg").textContent="Copy झालं नाही.")}});
+$("send").addEventListener("click",e=>{const m=ready();$("msg").textContent=m;if(m){e.preventDefault();return}e.currentTarget.href="https://wa.me/?text="+encodeURIComponent(text())});
+$("q").addEventListener("input",draw);
+window.claude?.hot?.snapshot(()=>({cart,cat,f:F.map(f=>$(f).value)}));
+function start(d){if(d&&d.cart){cart=d.cart;cat=d.cat;F.forEach((f,i)=>$(f).value=d.f[i])}draw()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
