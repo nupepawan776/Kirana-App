@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <title>Kirana App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div>
+        <h1 id="shopName"></h1>
+        <p data-t="tagline"></p>
+      </div>
+      <button id="langBtn" type="button"></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <input id="search" type="search">
+    <nav id="cats"></nav>
+    <section id="products"></section>
+  </main>
+
+  <button id="cartBar" type="button" hidden></button>
+
+  <dialog id="cartDialog">
+    <div class="head">
+      <h2 data-t="cart"></h2>
+      <button id="closeBtn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="totals"></div>
+    <form id="orderForm">
+      <label><span data-t="name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-t="phone"></span><input name="phone" type="tel" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel-national"></label>
+      <label><span data-t="address"></span><textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+      <fieldset>
+        <legend data-t="payment"></legend>
+        <label class="radio"><input type="radio" name="payment" value="cod" checked><span data-t="cod"></span></label>
+        <label class="radio"><input type="radio" name="payment" value="upi"><span data-t="upi"></span></label>
+      </fieldset>
+      <button class="order" type="submit" data-t="send"></button>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

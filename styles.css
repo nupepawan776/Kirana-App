@@ -1,0 +1,42 @@
+:root { --green:#14532d; --accent:#f59e0b; --bg:#faf7f0; --ink:#1f2937; --line:#e7e0d0; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; font-family:system-ui,"Noto Sans Devanagari",sans-serif; background:var(--bg); color:var(--ink); padding-bottom:90px; }
+button, input, textarea { font:inherit; }
+button { cursor:pointer; }
+.wrap { max-width:960px; margin:auto; padding:0 16px; }
+header { background:linear-gradient(135deg,var(--green),#1f7a45); color:#fff; padding:18px 0; }
+.bar, .head, .row { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+h1 { margin:0; font-size:1.35rem; }
+header p { margin:4px 0 0; opacity:.85; font-size:.9rem; }
+#langBtn { background:var(--accent); border:0; border-radius:20px; padding:8px 14px; font-weight:600; white-space:nowrap; }
+#search { width:100%; margin-top:14px; padding:12px 16px; border:1px solid var(--line); border-radius:12px; }
+#cats { display:flex; gap:8px; overflow-x:auto; padding:12px 0; }
+#cats button { border:1px solid var(--line); background:#fff; border-radius:20px; padding:8px 14px; white-space:nowrap; }
+#cats button.on { background:var(--green); color:#fff; border-color:var(--green); }
+#products { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 8px #0000000a; }
+.icon { font-size:2.4rem; text-align:center; background:#f3efe3; border-radius:12px; padding:10px; }
+.card h3 { margin:0; font-size:1rem; }
+.card small { color:#6b7280; }
+.price { font-weight:700; font-size:1.1rem; color:var(--green); }
+.card > button, .card > .stepper { margin-top:auto; }
+.add, .order { background:var(--green); color:#fff; border:0; border-radius:10px; padding:10px; font-weight:600; }
+.stepper { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.stepper button { width:40px; height:40px; border:0; border-radius:10px; background:var(--green); color:#fff; font-size:1.2rem; }
+#cartBar { position:fixed; left:16px; right:16px; bottom:16px; max-width:928px; margin:auto; background:var(--accent); border:0; border-radius:14px; padding:16px; font-weight:700; box-shadow:0 6px 20px #0003; }
+dialog { width:min(520px,100% - 16px); max-height:92vh; border:0; border-radius:18px; padding:16px; color:var(--ink); }
+dialog::backdrop { background:#0008; }
+h2 { margin:0; font-size:1.2rem; }
+#closeBtn { border:0; background:none; font-size:1.3rem; padding:8px; }
+.row { padding:10px 0; border-bottom:1px solid var(--line); }
+.row .stepper button { width:34px; height:34px; }
+#totals { padding:10px 0; }
+#totals div { display:flex; justify-content:space-between; padding:2px 0; }
+#totals .total { font-weight:700; font-size:1.15rem; }
+label, fieldset { display:block; margin:0 0 12px; }
+label input:not([type=radio]), textarea { display:block; width:100%; margin-top:4px; padding:10px; border:1px solid var(--line); border-radius:10px; }
+fieldset { border:1px solid var(--line); border-radius:10px; }
+.radio { margin:6px 0; }
+.radio input { margin-right:8px; }
+.order { width:100%; background:#128c4a; padding:14px; }
