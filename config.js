@@ -1,9 +1,9 @@
 // ===== दुकानाची माहिती / Shop settings — EDIT THIS FILE =====
 const SHOP = {
-  name: { mr: "आपले किराणा स्टोअर", en: "Apna Kirana Store" },
+  name: { mr: "पवन डिजिटल", en: "Pawan Digital" },
   // WhatsApp number: country code + number, digits only. Example format: 91XXXXXXXXXX
   // Left empty, WhatsApp will ask which contact to send to.
-  whatsapp: "",
+  whatsapp: "917218685604",
   deliveryCharge: 20,      // ₹
   freeDeliveryAbove: 500   // ₹ (0 = never free)
 };
