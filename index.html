@@ -1,52 +1,87 @@
 <!doctype html>
-<html lang="mr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14532d">
-  <title>Kirana App</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#087b43">
+  <meta name="description" content="Pawan Digital - Fresh groceries delivered to your doorstep.">
+  <title>Pawan Digital | Online Kirana Store</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <div class="wrap bar">
-      <div>
-        <h1 id="shopName"></h1>
-        <p data-t="tagline"></p>
-      </div>
-      <button id="langBtn" type="button"></button>
+  <header class="top">
+    <div class="brand-row">
+      <a class="brand" href="#" aria-label="Pawan Digital home">
+        <span class="brand-mark">🛒</span>
+        <span><strong>Pawan <b>Digital</b></strong><small data-en="Groceries at your doorstep" data-mr="किराणा सामान आता तुमच्या दारी">Groceries at your doorstep</small></span>
+      </a>
+      <button class="lang" id="langBtn" type="button">मराठी <span>◎</span></button>
     </div>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search groceries, vegetables..." aria-label="Search products"><button id="clearSearch" aria-label="Clear search" type="button">×</button></label>
   </header>
 
-  <main class="wrap">
-    <input id="search" type="search">
-    <nav id="cats"></nav>
-    <section id="products"></section>
+  <main class="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-en="FRESH • LOCAL • FAST" data-mr="ताजे • स्थानिक • जलद">FRESH • LOCAL • FAST</span>
+        <h1 data-en="Fresh groceries, delivered with care." data-mr="ताजा किराणा, आता तुमच्या दारी.">Fresh groceries, delivered with care.</h1>
+        <p data-en="Your daily essentials, just a message away." data-mr="तुमच्या रोजच्या गरजेच्या वस्तू, फक्त एका मेसेजवर.">Your daily essentials, just a message away.</p>
+        <button class="hero-cta" id="browseBtn" type="button" data-en="Shop groceries →" data-mr="खरेदी सुरू करा →">Shop groceries →</button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="produce">🥬</span><span class="produce">🥕</span><span class="produce">🍅</span><span class="produce">🥦</span><span class="basket">🧺</span></div>
+    </section>
+
+    <button class="custom-request" id="customBtn" type="button"><span>✍️</span><span><strong data-en="Can't find an item?" data-mr="वस्तू सापडत नाही?">Can't find an item?</strong><small data-en="Tell us what you need" data-mr="तुम्हाला काय हवे ते लिहा">Tell us what you need</small></span><b>›</b></button>
+
+    <section class="section-head"><div><span class="eyebrow green" data-en="EXPLORE STORE" data-mr="दुकान पाहा">EXPLORE STORE</span><h2 data-en="Shop by category" data-mr="विभागानुसार खरेदी">Shop by category</h2></div><span class="muted" data-en="Swipe to explore →" data-mr="पुढे पाहण्यासाठी सरकवा →">Swipe to explore →</span></section>
+    <nav class="categories" id="categories" aria-label="Product categories">
+      <button class="category active" data-category="All"><span>🛍️</span><b data-en="All" data-mr="सर्व">All</b></button>
+      <button class="category" data-category="Vegetables"><span>🥦</span><b data-en="Vegetables" data-mr="भाजीपाला">Vegetables</b></button>
+      <button class="category" data-category="Grains"><span>🌾</span><b data-en="Grains" data-mr="धान्य">Grains</b></button>
+      <button class="category" data-category="Daily"><span>🥛</span><b data-en="Daily needs" data-mr="दैनंदिन">Daily needs</b></button>
+      <button class="category" data-category="Snacks"><span>☕</span><b data-en="Tea & snacks" data-mr="चहा व नाश्ता">Tea & snacks</b></button>
+      <button class="category" data-category="Spices"><span>🌶️</span><b data-en="Spices" data-mr="मसाले">Spices</b></button>
+    </nav>
+
+    <section class="products-head"><div><span class="eyebrow green" data-en="HANDPICKED FOR YOU" data-mr="तुमच्यासाठी निवडलेले">HANDPICKED FOR YOU</span><h2 data-en="Popular products" data-mr="लोकप्रिय वस्तू">Popular products</h2></div><span id="resultCount" class="count"></span></section>
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+    <div class="empty" id="emptyState" hidden><span>🔎</span><h3 data-en="No products found" data-mr="वस्तू सापडल्या नाहीत">No products found</h3><p data-en="Try another search or category." data-mr="दुसरा शब्द किंवा विभाग निवडा.">Try another search or category.</p></div>
   </main>
 
-  <button id="cartBar" type="button" hidden></button>
+  <div class="cart-dock" id="cartDock" hidden>
+    <div class="cart-summary"><span class="cart-icon">🛒</span><span><strong id="cartItems">0 items</strong><small id="cartTotal">₹0</small></span></div>
+    <button id="viewCart" type="button"><span data-en="View order" data-mr="ऑर्डर पहा">View order</span> <b>→</b></button>
+  </div>
 
-  <dialog id="cartDialog">
-    <div class="head">
-      <h2 data-t="cart"></h2>
-      <button id="closeBtn" type="button" aria-label="Close">✕</button>
-    </div>
-    <div id="cartItems"></div>
-    <div id="totals"></div>
-    <form id="orderForm">
-      <label><span data-t="name"></span><input name="name" required autocomplete="name"></label>
-      <label><span data-t="phone"></span><input name="phone" type="tel" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel-national"></label>
-      <label><span data-t="address"></span><textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
-      <fieldset>
-        <legend data-t="payment"></legend>
-        <label class="radio"><input type="radio" name="payment" value="cod" checked><span data-t="cod"></span></label>
-        <label class="radio"><input type="radio" name="payment" value="upi"><span data-t="upi"></span></label>
-      </fieldset>
-      <button class="order" type="submit" data-t="send"></button>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item selected" type="button" data-target="home"><span>⌂</span><small data-en="Home" data-mr="होम">Home</small></button>
+    <button class="nav-item" type="button" data-target="categories"><span>▦</span><small data-en="Categories" data-mr="विभाग">Categories</small></button>
+    <button class="nav-item" type="button" id="ordersNav"><span>▤</span><small data-en="Orders" data-mr="ऑर्डर">Orders</small></button>
+    <button class="nav-item" type="button" id="accountNav"><span>♙</span><small data-en="Account" data-mr="खाते">Account</small></button>
+    <button class="nav-item" type="button" id="chatNav"><span>◉</span><small data-en="Chat" data-mr="चॅट">Chat</small></button>
+  </nav>
+
+  <dialog id="orderDialog" class="dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-title"><div><span class="eyebrow green" data-en="YOUR BASKET" data-mr="तुमची खरेदी">YOUR BASKET</span><h2 data-en="Review your order" data-mr="ऑर्डर तपासा">Review your order</h2></div><button class="close" aria-label="Close">×</button></div>
+      <div id="cartLines" class="cart-lines"></div>
+      <div class="total-row"><span data-en="Total amount" data-mr="एकूण रक्कम">Total amount</span><strong id="dialogTotal">₹0</strong></div>
+      <label class="field"><span data-en="Your name" data-mr="तुमचे नाव">Your name</span><input id="customerName" placeholder="Enter your name" required></label>
+      <label class="field"><span data-en="Delivery address" data-mr="डिलिव्हरीचा पत्ता">Delivery address</span><textarea id="customerAddress" rows="2" placeholder="House no., area, landmark" required></textarea></label>
+      <button class="whatsapp-btn" id="sendOrder" type="button">☏ <span data-en="Send order on WhatsApp" data-mr="WhatsApp वर ऑर्डर पाठवा">Send order on WhatsApp</span></button>
+      <p class="hint" data-en="Your order will be sent to the store on WhatsApp for confirmation." data-mr="ऑर्डरची खात्री करण्यासाठी तुमचा मेसेज दुकानाला WhatsApp वर जाईल.">Your order will be sent to the store on WhatsApp for confirmation.</p>
     </form>
   </dialog>
 
-  <script src="config.js"></script>
+  <dialog id="customDialog" class="dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-title"><div><span class="eyebrow green">SPECIAL REQUEST</span><h2 data-en="Request an item" data-mr="वस्तूची मागणी करा">Request an item</h2></div><button class="close" aria-label="Close">×</button></div>
+      <label class="field"><span data-en="What do you need?" data-mr="तुम्हाला काय हवे आहे?">What do you need?</span><textarea id="customText" rows="3" placeholder="Write item name and quantity"></textarea></label>
+      <button class="whatsapp-btn" id="sendCustom" type="button" data-en="Send request on WhatsApp" data-mr="WhatsApp वर मागणी पाठवा">Send request on WhatsApp</button>
+    </form>
+  </dialog>
+
+  <footer><strong>Pawan Digital</strong><span data-en="Freshness you can trust." data-mr="ताजेपणाचा विश्वास.">Freshness you can trust.</span></footer>
   <script src="app.js"></script>
 </body>
 </html>

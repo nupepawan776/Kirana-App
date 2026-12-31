@@ -1,22 +1,17 @@
-# Kirana-App
-किराणा दुकान आणि घरपोच delivery app - WhatsApp वर ऑर्डर | Kirana grocery home delivery app
+# Pawan Digital Grocery App
 
-A static website (HTML, CSS, JavaScript). No install or server needed.
-
-## Run
-- **Computer:** unzip and double-click `index.html`.
-- **Local server (to open on a phone on the same Wi-Fi):** `python3 -m http.server 8000`, then open `http://<computer-ip>:8000`.
-
-## Publish free with GitHub Pages
-1. Upload all files to the root of this repository.
-2. Settings → Pages → Source: *Deploy from a branch* → `main`, `/ (root)` → Save.
-3. After a minute or two: https://nupepawan776.github.io/Kirana-App/
-
-## Edit your shop
-Everything is in `config.js`: shop name, WhatsApp number (e.g. `91XXXXXXXXXX`), delivery charge, categories, products and prices.
+A mobile-friendly grocery storefront built with plain HTML, CSS and JavaScript. No build tools or installation are required.
 
 ## Files
-`index.html` page · `styles.css` design · `app.js` cart, languages, WhatsApp · `config.js` your data
+- `index.html` - page structure
+- `styles.css` - responsive design
+- `app.js` - products, cart, language toggle and WhatsApp ordering
 
-## Good to know
-Orders are not stored anywhere: the customer must press Send in WhatsApp. Prices come from the customer's browser, so check the total before accepting an order.
+## Before accepting real orders
+1. Open `app.js`.
+2. Find `const STORE_WHATSAPP = "91XXXXXXXXXX";`
+3. Replace it with the shop's WhatsApp number including country code, without `+` or spaces. Example format: `919876543210`.
+4. Edit the sample products and prices in the `products` array to match the shop.
+
+## GitHub Pages upload
+Upload/replace `index.html`, `styles.css`, `app.js`, and `README.md` in the root of the existing `Kirana-App` repository. Commit the changes to `main`. GitHub Pages should use `main` and `/(root)`.
